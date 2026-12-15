@@ -1,4 +1,4 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute } from "@tanstack/react-router";
 import { Package, Tags, ShoppingCart, Users, MessageSquare, IndianRupee } from "lucide-react";
 import { useStore } from "@/lib/store";
 import { inr } from "@/lib/data";
@@ -49,13 +49,13 @@ function Dashboard() {
       </Panel>
       <div className="mt-6 grid gap-6 lg:grid-cols-2">
         <Panel className="p-6">
-          <div className="flex items-center justify-between"><h2 className="text-2xl">Recent Orders</h2><Link to="/admin/orders" className="text-sm text-accent hover:underline">View all</Link></div>
+          <div className="flex items-center justify-between"><h2 className="text-2xl">Recent Orders</h2></div>
           <ul className="mt-4 divide-y divide-border">{orders.slice(0, 5).map((o) => (
             <li key={o.id} className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 py-3 text-sm"><div className="min-w-0"><p className="truncate font-medium">{o.id}</p><p className="truncate text-xs text-muted-foreground">{o.customer.name} · {fmtDate(o.createdAt)}</p></div><div className="text-right"><p>{inr(o.total)}</p><Pill>{o.status}</Pill></div></li>
           ))}{!orders.length && <li className="py-6 text-center text-sm text-muted-foreground">No orders yet</li>}</ul>
         </Panel>
         <Panel className="p-6">
-          <div className="flex items-center justify-between"><h2 className="text-2xl">Recent Enquiries</h2><Link to="/admin/enquiries" className="text-sm text-accent hover:underline">View all</Link></div>
+          <div className="flex items-center justify-between"><h2 className="text-2xl">Recent Enquiries</h2></div>
           <ul className="mt-4 divide-y divide-border">{enquiries.slice(0, 5).map((e) => (
             <li key={e.id} className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 py-3 text-sm"><div className="min-w-0"><p className="truncate font-medium">{e.subject || e.type}</p><p className="truncate text-xs text-muted-foreground">{e.name} · {e.type} · {fmtDate(e.createdAt)}</p></div><Pill>{e.status}</Pill></li>
           ))}{!enquiries.length && <li className="py-6 text-center text-sm text-muted-foreground">No enquiries yet</li>}</ul>

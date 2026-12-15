@@ -14,18 +14,10 @@ const NAV = [
   { to: "/admin/products", label: "Products", Icon: Package },
   { to: "/admin/categories", label: "Categories", Icon: Tags },
   { to: "/admin/collections", label: "Collections", Icon: Layers },
-  { to: "/admin/orders", label: "Orders", Icon: ShoppingCart },
-  { to: "/admin/customers", label: "Customers", Icon: Users },
-  { to: "/admin/enquiries", label: "Enquiries", Icon: MessageSquare },
-  { to: "/admin/homepage", label: "Homepage", Icon: Home },
-  { to: "/admin/gallery", label: "Gallery", Icon: Images },
-  { to: "/admin/testimonials", label: "Testimonials", Icon: Quote },
-  { to: "/admin/settings", label: "Website Settings", Icon: Settings },
-  { to: "/admin/profile", label: "Admin Profile", Icon: UserCircle },
 ] as const;
 
 function PanelLayout() {
-  const { hydrated, adminSession, set, toast, enquiries } = useStore();
+  const { hydrated, adminSession, set, toast } = useStore();
   const navigate = useNavigate();
   const [collapsed, setCollapsed] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -33,7 +25,6 @@ function PanelLayout() {
   if (!hydrated || !adminSession) {
     return <div className="flex min-h-screen items-center justify-center bg-muted"><Loader2 className="h-8 w-8 animate-spin text-accent" aria-label="Loading" /></div>;
   }
-  const newEnq = enquiries.filter((e) => e.status === "New").length;
   const logout = () => { set("adminSession", false); toast("Logged out"); navigate({ to: "/admin/login" }); };
   const nav = (
     <nav className="flex flex-col gap-1" aria-label="Admin">
@@ -42,7 +33,7 @@ function PanelLayout() {
           className="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm text-primary-foreground/70 transition hover:bg-primary-foreground/10 hover:text-primary-foreground data-[status=active]:bg-accent data-[status=active]:text-accent-foreground">
           <Icon className="h-4.5 w-4.5 shrink-0" />
           {!collapsed && <span className="truncate">{label}</span>}
-          {!collapsed && label === "Enquiries" && newEnq > 0 && <span className="ml-auto rounded-full bg-primary-foreground/20 px-2 text-[10px]">{newEnq}</span>}
+          
         </Link>
       ))}
       <button onClick={logout} className="mt-4 flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm text-primary-foreground/70 transition hover:bg-destructive/80 hover:text-primary-foreground">
