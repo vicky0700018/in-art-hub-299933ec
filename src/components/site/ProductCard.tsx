@@ -43,18 +43,20 @@ export function ProductCard({ p }: { p: Product }) {
         <Link to="/product/$id" params={{ id: p.id }} className="mt-3 text-xs font-medium uppercase tracking-widest text-accent underline-offset-4 hover:underline">View Details</Link>
       </div>
       <Modal open={quick} onClose={() => setQuick(false)} wide title={p.name}>
-        <div className="grid gap-6 p-6 md:grid-cols-2">
-          <SafeImg src={p.images[0]} alt={p.name} className="aspect-[4/5] w-full rounded-xl object-cover" />
-          <div>
-            <p className="eyebrow">{cat}</p>
-            <div className="mt-3 flex items-baseline gap-3"><span className="text-2xl font-medium">{inr(p.price)}</span>{off > 0 && <span className="text-muted-foreground line-through">{inr(p.originalPrice)}</span>}</div>
-            <p className="mt-4 text-sm leading-relaxed text-muted-foreground">{p.description}</p>
-            <p className="mt-4 text-sm"><span className="text-muted-foreground">Sizes:</span> {p.sizes.join(", ")}</p>
-            <p className="mt-1 text-sm"><span className="text-muted-foreground">Finishes:</span> {p.variants.join(", ")}</p>
-            <p className={`mt-3 text-sm font-medium ${p.inStock ? "text-success" : "text-destructive"}`}>{p.inStock ? "In stock" : "Out of stock"}</p>
-            <div className="mt-6 flex flex-wrap gap-3">
-              <button className={btn.primary} disabled={!p.inStock} onClick={() => { addToCart(p.id); setQuick(false); }}>Add to Cart</button>
-              <Link to="/product/$id" params={{ id: p.id }} className={btn.outline}>Full Details</Link>
+        <div className="grid gap-5 p-4 sm:gap-6 sm:p-6 md:grid-cols-2">
+          <SafeImg src={p.images[0]} alt={p.name} className="aspect-[4/3] max-h-[42dvh] w-full rounded-xl object-cover md:aspect-[4/5] md:max-h-none" />
+          <div className="flex flex-col justify-between">
+            <div>
+              <p className="eyebrow">{cat}</p>
+              <div className="mt-2 flex items-baseline gap-3 sm:mt-3"><span className="text-xl font-medium sm:text-2xl">{inr(p.price)}</span>{off > 0 && <span className="text-sm text-muted-foreground line-through sm:text-base">{inr(p.originalPrice)}</span>}</div>
+              <p className="mt-3 text-sm leading-relaxed text-muted-foreground sm:mt-4">{p.description}</p>
+              <p className="mt-3 text-sm sm:mt-4"><span className="text-muted-foreground">Sizes:</span> {p.sizes.join(", ")}</p>
+              <p className="mt-1 text-sm"><span className="text-muted-foreground">Finishes:</span> {p.variants.join(", ")}</p>
+              <p className={`mt-3 text-sm font-medium ${p.inStock ? "text-success" : "text-destructive"}`}>{p.inStock ? "In stock" : "Out of stock"}</p>
+            </div>
+            <div className="mt-5 flex flex-col gap-2.5 sm:mt-6 sm:flex-row sm:flex-wrap sm:gap-3">
+              <button className={`${btn.primary} w-full sm:w-auto`} disabled={!p.inStock} onClick={() => { addToCart(p.id); setQuick(false); }}>Add to Cart</button>
+              <Link to="/product/$id" params={{ id: p.id }} onClick={() => setQuick(false)} className={`${btn.outline} w-full sm:w-auto`}>Full Details</Link>
             </div>
           </div>
         </div>

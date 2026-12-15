@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type ReactNode, type ImgHTMLAttributes, type InputHTMLAttributes, type TextareaHTMLAttributes, type SelectHTMLAttributes } from "react";
+import { createPortal } from "react-dom";
 import { Star, X, ImageOff } from "lucide-react";
 import { img } from "@/lib/images";
 
@@ -87,16 +88,17 @@ export function Modal({ open, onClose, children, wide, title }: { open: boolean;
     document.body.style.overflow = "hidden";
     return () => { window.removeEventListener("keydown", k); document.body.style.overflow = ""; };
   }, [open, onClose]);
-  if (!open) return null;
-  return (
-    <div className="fixed inset-0 z-[90] flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-label={title}>
-      <button aria-label="Close" className="animate-page absolute inset-0 bg-primary/60 backdrop-blur-sm" onClick={onClose} />
-      <div className={`animate-fade-up relative max-h-[90vh] w-full overflow-y-auto rounded-2xl bg-card shadow-luxe ${wide ? "max-w-4xl" : "max-w-lg"}`}>
-        <button onClick={onClose} aria-label="Close dialog" className="absolute right-4 top-4 z-10 rounded-full bg-card/90 p-2 text-foreground transition hover:bg-muted"><X className="h-4 w-4" /></button>
-        {title && <h3 className="border-b border-border px-6 py-5 pr-14 text-2xl font-medium">{title}</h3>}
-        {children}
+  if (!open || typeof document === "undefined") return null;
+  return createPortal(
+    <div className="fixed inset-0 z-[90] flex items-center justify-center p-3 sm:p-4" role="dialog" aria-modal="true" aria-label={title}>
+      <button aria-label="Close" className="animate-page fixed inset-0 bg-primary/60 backdrop-blur-sm" onClick={onClose} />
+      <div className={`animate-fade-up relative z-10 flex max-h-[90dvh] w-full flex-col overflow-hidden rounded-2xl bg-card shadow-luxe ${wide ? "max-w-4xl" : "max-w-lg"}`}>
+        <button onClick={onClose} aria-label="Close dialog" className="absolute right-3 top-3 z-20 rounded-full bg-card/90 p-2 text-foreground shadow-soft transition hover:bg-muted sm:right-4 sm:top-4"><X className="h-4 w-4" /></button>
+        {title && <h3 className="shrink-0 border-b border-border px-4 py-4 pr-12 text-xl font-medium sm:px-6 sm:py-5 sm:pr-14 sm:text-2xl">{title}</h3>}
+        <div className="overflow-y-auto">{children}</div>
       </div>
-    </div>
+    </div>,
+    document.body,
   );
 }
 

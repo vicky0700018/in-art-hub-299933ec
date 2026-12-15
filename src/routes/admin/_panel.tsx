@@ -14,10 +14,18 @@ const NAV = [
   { to: "/admin/products", label: "Products", Icon: Package },
   { to: "/admin/categories", label: "Categories", Icon: Tags },
   { to: "/admin/collections", label: "Collections", Icon: Layers },
+  { to: "/admin/orders", label: "Orders", Icon: ShoppingCart },
+  { to: "/admin/customers", label: "Customers", Icon: Users },
+  { to: "/admin/enquiries", label: "Enquiries", Icon: MessageSquare },
+  { to: "/admin/home", label: "Home Content", Icon: Home },
+  { to: "/admin/gallery", label: "Gallery", Icon: Images },
+  { to: "/admin/testimonials", label: "Testimonials", Icon: Quote },
+  { to: "/admin/settings", label: "Settings", Icon: Settings },
+  { to: "/admin/account", label: "Account", Icon: UserCircle },
 ] as const;
 
 function PanelLayout() {
-  const { hydrated, adminSession, set, toast } = useStore();
+  const { hydrated, adminSession, orders, enquiries, set, toast } = useStore();
   const navigate = useNavigate();
   const [collapsed, setCollapsed] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -25,17 +33,23 @@ function PanelLayout() {
   if (!hydrated || !adminSession) {
     return <div className="flex min-h-screen items-center justify-center bg-muted"><Loader2 className="h-8 w-8 animate-spin text-accent" aria-label="Loading" /></div>;
   }
+  const pendingOrders = orders.filter((o) => o.status === "Pending").length;
+  const newEnquiries = enquiries.filter((e) => e.status === "New").length;
+  const badgeFor = (to: string) => to === "/admin/orders" ? pendingOrders : to === "/admin/enquiries" ? newEnquiries : 0;
   const logout = () => { set("adminSession", false); toast("Logged out"); navigate({ to: "/admin/login" }); };
   const nav = (
     <nav className="flex flex-col gap-1" aria-label="Admin">
-      {NAV.map(({ to, label, Icon }) => (
-        <Link key={to} to={to} activeOptions={{ exact: to === "/admin" }} onClick={() => setMobileOpen(false)} title={collapsed ? label : undefined}
-          className="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm text-primary-foreground/70 transition hover:bg-primary-foreground/10 hover:text-primary-foreground data-[status=active]:bg-accent data-[status=active]:text-accent-foreground">
-          <Icon className="h-4.5 w-4.5 shrink-0" />
-          {!collapsed && <span className="truncate">{label}</span>}
-          
-        </Link>
-      ))}
+      {NAV.map(({ to, label, Icon }) => {
+        const badge = badgeFor(to);
+        return (
+          <Link key={to} to={to} activeOptions={{ exact: to === "/admin" }} onClick={() => setMobileOpen(false)} title={collapsed ? label : undefined}
+            className="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm text-primary-foreground/70 transition hover:bg-primary-foreground/10 hover:text-primary-foreground data-[status=active]:bg-accent data-[status=active]:text-accent-foreground">
+            <Icon className="h-4.5 w-4.5 shrink-0" />
+            {!collapsed && <span className="flex-1 truncate">{label}</span>}
+            {!collapsed && badge > 0 && <span className="rounded-full bg-primary-foreground/15 px-2 py-0.5 text-[10px] font-medium">{badge}</span>}
+          </Link>
+        );
+      })}
       <button onClick={logout} className="mt-4 flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm text-primary-foreground/70 transition hover:bg-destructive/80 hover:text-primary-foreground">
         <LogOut className="h-4.5 w-4.5 shrink-0" />{!collapsed && "Logout"}
       </button>
