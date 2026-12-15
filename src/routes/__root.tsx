@@ -9,6 +9,9 @@ import {
   type ErrorComponentProps,
 } from "@tanstack/react-router";
 import { useEffect, type ReactNode } from "react";
+import { useLocation } from "@tanstack/react-router";
+import { StoreProvider } from "../lib/store";
+import { Header, Footer, FloatingButtons } from "../components/site/Chrome";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
@@ -81,21 +84,24 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Lovable App" },
-      { name: "description", content: "Lovable Generated Project" },
-      { name: "author", content: "Lovable" },
-      { property: "og:title", content: "Lovable App" },
-      { property: "og:description", content: "Lovable Generated Project" },
+      { title: "IN ART HUB LLP — Premium Wall Art, Frames & Home Décor" },
+      { name: "description", content: "Art & photo frames, wooden wall designs, canvas paintings and customised wall art by IN ART HUB LLP. Demo store." },
+      
+      { property: "og:title", content: "IN ART HUB LLP — Premium Wall Art & Décor" },
+      { property: "og:description", content: "Frames, wooden wall designs, canvas paintings and customised wall art." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:site", content: "@Lovable" },
+      
     ],
     links: [
       {
         rel: "stylesheet",
         href: appCss,
       },
-      { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
+      { rel: "icon", href: "/favicon.svg", type: "image/svg+xml" },
+      { rel: "preconnect", href: "https://fonts.googleapis.com" },
+      { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
+      { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Jost:wght@300;400;500;600&display=swap" },
     ],
   }),
   shellComponent: RootShell,
@@ -123,8 +129,24 @@ function RootComponent() {
 
   return (
     <QueryClientProvider client={queryClient}>
-      {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-      <Outlet />
+      <StoreProvider>
+        <SiteFrame />
+      </StoreProvider>
     </QueryClientProvider>
+  );
+}
+
+function SiteFrame() {
+  const { pathname } = useLocation();
+  if (pathname.startsWith("/admin")) return <Outlet />;
+  return (
+    <div className="flex min-h-screen flex-col">
+      <Header />
+      <main key={pathname} className="animate-page flex-1">
+        <Outlet />
+      </main>
+      <Footer />
+      <FloatingButtons />
+    </div>
   );
 }
